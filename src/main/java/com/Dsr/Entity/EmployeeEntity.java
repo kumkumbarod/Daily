@@ -1,90 +1,76 @@
-
-package com.Dsr.Entity;
+package com.dsr.entity;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class EmployeeEntity {
+	
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private Long eid;
+	private String ename;
+	private String email;
+	private String contact;
+	private String password;
+	private String address;
+	private Long salary;
+	private LocalDate joiningDate;
+	
+	@ManyToOne
+	@JoinColumn(name ="Departmet_id")
+	private DepartmentEntity department;
+	
+	@ManyToOne
+	@JoinColumn(name ="Designation_id")
+	private DesignationEntity designation;
+	
+	@ManyToOne
+	@JoinColumn(name ="Role_id")
+	private RoleEntity role;
+	
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer eid;
-
-    private String ename;
-    private String email;
-    private String contact;
-    private String address;
-
-    
-    @ManyToOne
-    @JoinColumn(name = "department_id")
-    private DepartmentEntity department;
-
-    @ManyToOne
-    @JoinColumn(name = "designation_id")
-    private DesignationEntity designation;
-
-    @ManyToOne
-    @JoinColumn(name = "manager_id")
-    private EmployeeEntity manager;
-
-    @ManyToOne
-    @JoinColumn(name = "role_id")
-    private RoleEntity role;
-
-    private LocalDate joiningdate;
-    private Long salary;
-    private Boolean status;
-
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-
-    @PrePersist
-    public void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    public void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
-
+	@ManyToOne
+	@JoinColumn(name ="Manager_id")
+	private EmployeeEntity manager;
+	private Boolean status;
+	
 	public EmployeeEntity() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	
-	
 
-	public EmployeeEntity(Integer eid, String ename, String email, String contact, String address,
-			DepartmentEntity department, DesignationEntity designation, EmployeeEntity manager, RoleEntity role,
-			LocalDate joiningdate, Long salary, Boolean status, LocalDateTime createdAt, LocalDateTime updatedAt) {
+	public EmployeeEntity(Long eid, String ename, String email, String contact, String password, String address,
+			Long salary, LocalDate joiningDate, DepartmentEntity department, DesignationEntity designation,
+			RoleEntity role, EmployeeEntity manager, Boolean status) {
 		super();
 		this.eid = eid;
 		this.ename = ename;
 		this.email = email;
 		this.contact = contact;
+		this.password = password;
 		this.address = address;
+		this.salary = salary;
+		this.joiningDate = joiningDate;
 		this.department = department;
 		this.designation = designation;
-		this.manager = manager;
 		this.role = role;
-		this.joiningdate = joiningdate;
-		this.salary = salary;
+		this.manager = manager;
 		this.status = status;
-		this.createdAt = createdAt;
-		this.updatedAt = updatedAt;
 	}
 
-	public Integer getEid() {
+	public Long getEid() {
 		return eid;
 	}
 
-	public void setEid(Integer eid) {
+	public void setEid(Long eid) {
 		this.eid = eid;
 	}
 
@@ -112,12 +98,36 @@ public class EmployeeEntity {
 		this.contact = contact;
 	}
 
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
 	public String getAddress() {
 		return address;
 	}
 
 	public void setAddress(String address) {
 		this.address = address;
+	}
+
+	public Long getSalary() {
+		return salary;
+	}
+
+	public void setSalary(Long salary) {
+		this.salary = salary;
+	}
+
+	public LocalDate getJoiningDate() {
+		return joiningDate;
+	}
+
+	public void setJoiningDate(LocalDate joiningDate) {
+		this.joiningDate = joiningDate;
 	}
 
 	public DepartmentEntity getDepartment() {
@@ -136,14 +146,6 @@ public class EmployeeEntity {
 		this.designation = designation;
 	}
 
-	public EmployeeEntity getManager() {
-		return manager;
-	}
-
-	public void setManager(EmployeeEntity manager) {
-		this.manager = manager;
-	}
-
 	public RoleEntity getRole() {
 		return role;
 	}
@@ -152,52 +154,24 @@ public class EmployeeEntity {
 		this.role = role;
 	}
 
-	public LocalDate getJoiningdate() {
-		return joiningdate;
+	public EmployeeEntity getManager() {
+		return manager;
 	}
 
-	public void setJoiningdate(LocalDate joiningdate) {
-		this.joiningdate = joiningdate;
+	public void setManager(EmployeeEntity manager) {
+		this.manager = manager;
 	}
 
-	public long getSalary() {
-		return salary;
-	}
-
-	public void setSalary(Long salary) {
-		this.salary = salary;
-	}
-
-	public boolean isStatus() {
+	public Boolean getStatus() {
 		return status;
 	}
 
 	public void setStatus(Boolean status) {
 		this.status = status;
 	}
-
-	public LocalDateTime getCreatedAt() {
-		return createdAt;
+	
+	
+	                                                                                                                                          
+	
+	 
 	}
-
-	public void setCreatedAt(LocalDateTime createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public LocalDateTime getUpdatedAt() {
-		return updatedAt;
-	}
-
-	public void setUpdatedAt(LocalDateTime updatedAt) {
-		this.updatedAt = updatedAt;
-	}
-
-    
-    
-
-
-
-   
-
-    
-}
